@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Undangan Pernikahan</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+      text-align: center;
+      color: #333;
+    }
+    header {
+      background: #b56576;
+      color: white;
+      padding: 40px 20px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+    .kepada {
+      font-size: 1.2em;
+      margin: 20px;
+      font-weight: bold;
+      color: #b56576;
+    }
+    section {
+      padding: 20px;
+    }
+    .detail {
+      margin: 20px auto;
+      max-width: 500px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .detail p {
+      margin: 10px 0;
+    }
+    img {
+      max-width: 90%;
+      margin: 20px auto;
+      border-radius: 10px;
+    }
+    .rsvp {
+      margin-top: 20px;
+    }
+    a.btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #b56576;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Karin & Bobby</h1>
+    <p>10 Oktober 2025</p>
+  </header>
+
+  <!-- Nama Tamu -->
+  <div class="kepada">Kepada Yth: <span id="namaTamu">Tamu</span></div>
+
+  <!-- Foto Prewedding -->
+  <section>
+    <img src="https://via.placeholder.com/600x400?text=Foto+Prewedding" alt="Foto Prewedding">
+  </section>
+
+  <!-- Detail Acara -->
+  <section class="detail">
+    <h2>Detail Acara</h2>
+    <p><strong>Akad:</strong> 10 Oktober 2025, 09:00 WIB</p>
+    <p><strong>Resepsi:</strong> 10 Oktober 2025, 11:00 WIB</p>
+    <p><strong>Lokasi:</strong> Gedung XYZ, Jakarta</p>
+    <p><a href="https://maps.google.com/?q=Gedung+XYZ+Jakarta" target="_blank" class="btn">Lihat Lokasi</a></p>
+  </section>
+
+  <!-- RSVP -->
+  <section class="rsvp">
+    <h2>Konfirmasi Kehadiran</h2>
+    <p>Mohon isi form berikut untuk konfirmasi:</p>
+    <p><a href="https://forms.gle/dummy-link" target="_blank" class="btn">Isi Form RSVP</a></p>
+  </section>
+
+  <!-- Musik -->
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Script untuk baca parameter ?to=
+    const params = new URLSearchParams(window.location.search);
+    const nama = params.get('to');
+    const elem = document.getElementById("namaTamu");
+    if (nama) {
+      elem.textContent = decodeURIComponent(nama);
+    }
+  </script>
+</body>
+</html>
